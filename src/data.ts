@@ -458,7 +458,7 @@ export const PRODUCTS: Product[] = [
     title: 'Catado de siri',
     description: 'Carne de siri temperada no dendê com coco e decorada com camarão fresco.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.40,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -557,7 +557,18 @@ export const PRODUCTS: Product[] = [
     title: 'Brigadeiro com morango inteiro',
     description: 'Recheio de brigadeiro (preto ou branco) cremoso com morango fresco inteiro no topo.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.40,
+    imageUrl: '/empadas_real.jpg',
+    isAvailableNow: false
+  },
+  {
+    id: 'e28',
+    category: 'especiais',
+    code: 'E28',
+    title: 'Brigadeiro branco com morango inteiro',
+    description: 'Recheio de brigadeiro branco cremoso com morango fresco inteiro no topo.',
+    priceNormal: 5.50,
+    priceFesta: 3.40,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -590,7 +601,7 @@ export const PRODUCTS: Product[] = [
     title: 'Doce de leite com morango inteiro',
     description: 'Creme espesso de doce de leite cremoso coroado com um morango fresco por cima.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.40,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -669,6 +680,17 @@ export const PRODUCTS: Product[] = [
     title: 'Fumeiro com banana e parmesão',
     description: 'Sabor baiano autêntico: recheio de fumeiro desfiado, banana da terra caramelizada e queijo parmesão.',
     priceNormal: 2.90,
+    priceFesta: 0,
+    imageUrl: '/paozinho_real.jpg',
+    isAvailableNow: true
+  },
+  {
+    id: 'c08',
+    category: 'paozinho',
+    code: 'C08',
+    title: 'Gorgonzola com geleia de damasco e parmesão',
+    description: 'Massa super fofinha recheada com queijo gorgonzola, toque agridoce de geleia de damasco e crosta de queijo parmesão.',
+    priceNormal: 3.10,
     priceFesta: 0,
     imageUrl: '/paozinho_real.jpg',
     isAvailableNow: true
@@ -861,6 +883,39 @@ export const PRODUCTS: Product[] = [
     description: 'O clássico cheese salada: pão artesanal fofinho, blend bovino grelhado, queijo mussarela e maionese.',
     priceNormal: 0,
     priceFesta: 3.90,
+    imageUrl: '/hamburguer_real.jpg',
+    isAvailableNow: true
+  },
+  {
+    id: 'ham06',
+    category: 'hamburguer',
+    code: 'L06',
+    title: 'Blend de ricota com tomate seco e queijo provolone',
+    description: 'Pão artesanal fofinho, blend de ricota temperada, tomate seco selecionado e queijo provolone.',
+    priceNormal: 0,
+    priceFesta: 4.20,
+    imageUrl: '/hamburguer_real.jpg',
+    isAvailableNow: true
+  },
+  {
+    id: 'ham07',
+    category: 'hamburguer',
+    code: 'L07',
+    title: 'Blend de ricota com espinafre e queijo provolone',
+    description: 'Pão artesanal fofinho, blend suave de ricota com espinafre fresco e queijo provolone.',
+    priceNormal: 0,
+    priceFesta: 4.20,
+    imageUrl: '/hamburguer_real.jpg',
+    isAvailableNow: true
+  },
+  {
+    id: 'ham08',
+    category: 'hamburguer',
+    code: 'L08',
+    title: 'Blend de frango com queijo provolone e geleia de pimenta gourmet',
+    description: 'Pão artesanal fofinho, blend de frango suculento, queijo provolone e geleia de pimenta gourmet artesanal.',
+    priceNormal: 0,
+    priceFesta: 4.20,
     imageUrl: '/hamburguer_real.jpg',
     isAvailableNow: true
   },

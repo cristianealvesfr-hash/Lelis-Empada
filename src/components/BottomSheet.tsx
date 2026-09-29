@@ -44,7 +44,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({ product, isOpen, onClo
   
   const getNormalMinQty = () => {
     if (!product) return 1;
-    if (product.id === 'e27' || product.id === 'e31') return 10;
+    if (product.id === 'e27' || product.id === 'e28' || product.id === 'e31') return 10;
     if (isEmpada) return 6;
     return 1;
   };
@@ -73,7 +73,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({ product, isOpen, onClo
         if (initialSize === 'festa') {
           setQuantity(isFreeQuantityFesta ? getFestaMinQty() : 1);
         } else {
-          setQuantity(product.id === 'e27' || product.id === 'e31' ? 10 : (['simples', 'especiais'].includes(product.category) ? 6 : 1));
+          setQuantity(product.id === 'e27' || product.id === 'e28' || product.id === 'e31' ? 10 : (['simples', 'especiais'].includes(product.category) ? 6 : 1));
         }
       }
       setObservation('');
