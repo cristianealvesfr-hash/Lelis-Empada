@@ -229,7 +229,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({ product, isOpen, onClo
               <div className="bg-gray-50 p-2.5 rounded-lg border border-gray-100">
                 <span className="text-gray-400 block text-[9px] uppercase font-bold tracking-wider mb-0.5">Tipo de Sabor</span>
                 <span className="font-bold text-gray-800">
-                  {['S01', 'S04', 'S05', 'S06', 'S10', 'E12', 'E23', 'E27', 'E31'].includes(product.code) ? 'Doce / Sobremesa' : 'Salgado Gourmet'}
+                  {['S01', 'S04', 'S05', 'S06', 'S10', 'E12', 'E23', 'E27', 'E28', 'E31'].includes(product.code) ? 'Doce / Sobremesa' : 'Salgado Gourmet'}
                 </span>
               </div>
             </div>
