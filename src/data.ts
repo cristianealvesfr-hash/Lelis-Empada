@@ -80,7 +80,7 @@ export const CATEGORIES = [
   { id: 'tortinha-baby', label: 'Mini Tortinhas' },
   { id: 'dadinho', label: 'Dadinho de Tapioca' },
   { id: 'terrine', label: 'Terrine Doce & Salgado' },
-  { id: 'barquetes', label: 'Mini Sanduíches de Barquetes Recheados' },
+  { id: 'barquetes', label: 'Mini Sanduíches de Baquetes Recheados' },
   { id: 'coxinha', label: 'Coxinha Especial' },
 ];
 
@@ -115,7 +115,7 @@ export const PRODUCTS: Product[] = [
     title: 'Tortinha de limão',
     description: 'Creme leve e azedinho de limão com cobertura especial e raspinhas.',
     priceNormal: 4.50,
-    priceFesta: 2.60,
+    priceFesta: 2.80,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -126,7 +126,7 @@ export const PRODUCTS: Product[] = [
     title: 'Brigadeiro',
     description: 'Recheio de brigadeiro gourmet artesanal coberto com chocolate granulado.',
     priceNormal: 4.50,
-    priceFesta: 2.60,
+    priceFesta: 2.80,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -137,7 +137,7 @@ export const PRODUCTS: Product[] = [
     title: 'Doce de leite',
     description: 'Empada doce recheada com doce de leite caseiro cremoso.',
     priceNormal: 4.50,
-    priceFesta: 2.60,
+    priceFesta: 2.80,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -225,7 +225,7 @@ export const PRODUCTS: Product[] = [
     title: 'Romeu e julieta',
     description: 'Romeu e julieta',
     priceNormal: 4.50,
-    priceFesta: 2.50,
+    priceFesta: 2.80,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: true
   },
@@ -258,7 +258,7 @@ export const PRODUCTS: Product[] = [
     title: 'Leite moça com geleia de damasco',
     description: 'Leite moça com geleia de damasco',
     priceNormal: 4.50,
-    priceFesta: 2.70,
+    priceFesta: 2.80,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: true
   },
@@ -271,7 +271,7 @@ export const PRODUCTS: Product[] = [
     title: 'Carne do sol com coalho',
     description: 'Carne do sol desfiada e acebolada combinada com cubos de queijo coalho grelhado.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: true
   },
@@ -282,7 +282,7 @@ export const PRODUCTS: Product[] = [
     title: 'Carne seca com queijo coalho',
     description: 'Carne seca desfiada e temperada combinada com queijo coalho derretido.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -293,7 +293,7 @@ export const PRODUCTS: Product[] = [
     title: 'Tropical especial (com abacaxi)',
     description: 'Combinação agridoce surpreendente de presunto picado, queijo e abacaxi.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -304,7 +304,7 @@ export const PRODUCTS: Product[] = [
     title: 'Mix de presunto parma com nozes, mel e pera',
     description: 'Combinação refinada de presunto parma, nozes, mel e pera caramelizada.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.40,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -315,7 +315,7 @@ export const PRODUCTS: Product[] = [
     title: 'Camarão puro',
     description: 'Recheio farto de camarões inteiros salteados (sem catupiry ou pimenta).',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -326,7 +326,7 @@ export const PRODUCTS: Product[] = [
     title: 'Camarão com requeijão e pimenta bico',
     description: 'Camarões selecionados ao creme de requeijão com toque suave de pimenta biquinho.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -337,7 +337,7 @@ export const PRODUCTS: Product[] = [
     title: 'Palmito com bacon, queijo e cebola caramelizada',
     description: 'Creme de palmito nobre, bacon crocante, queijo e doçura da cebola caramelizada.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -348,7 +348,7 @@ export const PRODUCTS: Product[] = [
     title: 'Mix com geleia de acerola',
     description: 'Frango desfiado, bacon crocante, ameixa preta e geleia artesanal de acerola.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -359,7 +359,7 @@ export const PRODUCTS: Product[] = [
     title: 'Presunto de parma agridoce',
     description: 'Presunto parma desfiado com fios doces e caramelizados.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.40,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -370,7 +370,7 @@ export const PRODUCTS: Product[] = [
     title: 'Costela especial com barbecue',
     description: 'Costela desfiada desmanchando ao molho barbecue caseiro.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: true
   },
@@ -381,7 +381,7 @@ export const PRODUCTS: Product[] = [
     title: 'Cinco queijos',
     description: 'Mix derretido de queijos nobres (mussarela, provolone, prato, parmesão e catupiry). Gorgonzola opcional.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -392,7 +392,7 @@ export const PRODUCTS: Product[] = [
     title: 'Queijo coalho com banana caramelizada',
     description: 'O sabor da Bahia: Queijo coalho grelhado com pedaços doces de banana caramelizada.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: true
   },
@@ -403,7 +403,7 @@ export const PRODUCTS: Product[] = [
     title: 'Bacalhau cremoso com azeitonas',
     description: 'Bacalhau desfiado temperado com azeite, creme e azeitonas pretas picadas.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -414,7 +414,7 @@ export const PRODUCTS: Product[] = [
     title: 'Purê de banana da terra',
     description: 'Purê cremoso de banana da terra com carne de fumeiro desfiada ou carne seca.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -425,7 +425,7 @@ export const PRODUCTS: Product[] = [
     title: 'Chester com geleia de laranja',
     description: 'Peito de chester defumado com cobertura cítrica de geleia de laranja caseira.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -436,7 +436,7 @@ export const PRODUCTS: Product[] = [
     title: 'Queijo minas com tomate seco',
     description: 'Opção leve e refinada com queijo minas macio e tomates secos marinados.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -447,7 +447,7 @@ export const PRODUCTS: Product[] = [
     title: 'Canapés especial',
     description: 'Com camarões salteados ao creme, kani kama e azeitona preta fatiada.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -469,7 +469,7 @@ export const PRODUCTS: Product[] = [
     title: 'Sertanejo especial',
     description: 'Carne de fumeiro desfiada combinada com o adocicado de banana da terra caramelizada.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: true
   },
@@ -480,7 +480,7 @@ export const PRODUCTS: Product[] = [
     title: 'Queijo reino com geleia de damasco',
     description: 'Sabor marcante de queijo reino tradicional balanceado com geleia suave de damasco.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -491,7 +491,7 @@ export const PRODUCTS: Product[] = [
     title: 'Salmão amanteigado com geleia de maracujá',
     description: 'Salmão grelhado na manteiga fina com geleia caseira ácida de maracujá.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -502,7 +502,7 @@ export const PRODUCTS: Product[] = [
     title: 'Supremo de alho poró com calabresa',
     description: 'Alho poró fresquinho, calabresa fatiada fina e dois queijos (provolone e mussarela).',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -513,7 +513,7 @@ export const PRODUCTS: Product[] = [
     title: 'Queijo gouda com geleia de frutas vermelhas',
     description: 'Queijo Gouda cremoso com geleia artesanal vermelha e pedaços de amora/framboesa.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -524,7 +524,7 @@ export const PRODUCTS: Product[] = [
     title: 'Gorgonzola com damasco e nozes',
     description: 'Sabor marcante de queijo gorgonzola com toque agridoce de damasco e nozes crocantes.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -535,7 +535,7 @@ export const PRODUCTS: Product[] = [
     title: 'Linguiça defumada com pesto e parmesão',
     description: 'Linguiça defumada moída com molho pesto de tomate seco e crosta de parmesão.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -546,7 +546,7 @@ export const PRODUCTS: Product[] = [
     title: 'Carne especial com alho caramelizado',
     description: 'Blend de carne especial desfiada cozida lentamente com dentes de alho adocicados.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -579,7 +579,7 @@ export const PRODUCTS: Product[] = [
     title: 'Frango cremoso com geleia de pimenta',
     description: 'Recheio de frango desfiado com uma fina camada especial de geleia de pimenta defumada.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -590,7 +590,7 @@ export const PRODUCTS: Product[] = [
     title: 'Peito de peru com castanha caramelizada',
     description: 'Peito de peru agridoce fatiado com crocante de castanhas caramelizadas.',
     priceNormal: 5.50,
-    priceFesta: 3.10,
+    priceFesta: 3.20,
     imageUrl: '/empadas_real.jpg',
     isAvailableNow: false
   },
@@ -838,7 +838,7 @@ export const PRODUCTS: Product[] = [
     title: 'Blend carne, tomate seco, queijo mussarela',
     description: 'Pão artesanal fofinho, blend bovino suculento, tomate seco premium, queijo mussarela e maionese especial.',
     priceNormal: 0,
-    priceFesta: 4.20,
+    priceFesta: 4.30,
     imageUrl: '/hamburguer_real.jpg',
     isAvailableNow: true
   },
@@ -849,7 +849,7 @@ export const PRODUCTS: Product[] = [
     title: 'Blend carne, salame',
     description: 'Pão artesanal fofinho, blend bovino grelhado, fatias saborosas de salame e complementos.',
     priceNormal: 0,
-    priceFesta: 4.20,
+    priceFesta: 4.30,
     imageUrl: '/hamburguer_real.jpg',
     isAvailableNow: true
   },
@@ -860,7 +860,7 @@ export const PRODUCTS: Product[] = [
     title: 'Blend carne, queijo, cebola caramelizada (artesanal)',
     description: 'Pão artesanal fofinho, blend bovino, queijo derretido, cebola caramelizada artesanal e maionese.',
     priceNormal: 0,
-    priceFesta: 4.20,
+    priceFesta: 4.30,
     imageUrl: '/hamburguer_real.jpg',
     isAvailableNow: true
   },
@@ -871,7 +871,7 @@ export const PRODUCTS: Product[] = [
     title: 'Blend carne, requeijão de cheddar',
     description: 'Pão artesanal fofinho, blend bovino suculento e generosa cobertura de requeijão cheddar cremoso.',
     priceNormal: 0,
-    priceFesta: 4.20,
+    priceFesta: 4.30,
     imageUrl: '/hamburguer_real.jpg',
     isAvailableNow: true
   },
@@ -882,7 +882,7 @@ export const PRODUCTS: Product[] = [
     title: 'Blend de carne, queijo mussarela',
     description: 'O clássico cheese salada: pão artesanal fofinho, blend bovino grelhado, queijo mussarela e maionese.',
     priceNormal: 0,
-    priceFesta: 3.90,
+    priceFesta: 4.00,
     imageUrl: '/hamburguer_real.jpg',
     isAvailableNow: true
   },
@@ -893,7 +893,7 @@ export const PRODUCTS: Product[] = [
     title: 'Blend de ricota com tomate seco e queijo provolone',
     description: 'Pão artesanal fofinho, blend de ricota temperada, tomate seco selecionado e queijo provolone.',
     priceNormal: 0,
-    priceFesta: 4.20,
+    priceFesta: 4.40,
     imageUrl: '/hamburguer_real.jpg',
     isAvailableNow: true
   },
@@ -904,7 +904,7 @@ export const PRODUCTS: Product[] = [
     title: 'Blend de ricota com espinafre e queijo provolone',
     description: 'Pão artesanal fofinho, blend suave de ricota com espinafre fresco e queijo provolone.',
     priceNormal: 0,
-    priceFesta: 4.20,
+    priceFesta: 4.40,
     imageUrl: '/hamburguer_real.jpg',
     isAvailableNow: true
   },
@@ -915,7 +915,7 @@ export const PRODUCTS: Product[] = [
     title: 'Blend de frango com queijo provolone e geleia de pimenta gourmet',
     description: 'Pão artesanal fofinho, blend de frango suculento, queijo provolone e geleia de pimenta gourmet artesanal.',
     priceNormal: 0,
-    priceFesta: 4.20,
+    priceFesta: 4.30,
     imageUrl: '/hamburguer_real.jpg',
     isAvailableNow: true
   },
@@ -1072,7 +1072,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 185.00,
     imageUrl: '/quiche.jpg',
     isAvailableNow: true
@@ -1085,7 +1085,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 185.00,
     imageUrl: '/quiche.jpg',
     isAvailableNow: true
@@ -1098,7 +1098,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 175.00,
     imageUrl: '/quiche.jpg',
     isAvailableNow: true
@@ -1111,7 +1111,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 190.00,
     imageUrl: '/quiche.jpg',
     isAvailableNow: true
@@ -1124,7 +1124,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 175.00,
     imageUrl: '/quiche.jpg',
     isAvailableNow: true
@@ -1137,7 +1137,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 175.00,
     imageUrl: '/quiche.jpg',
     isAvailableNow: true
@@ -1150,8 +1150,8 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
-    priceGrande: 165.00,
+    priceMedia: 98.00,
+    priceGrande: 185.00,
     imageUrl: '/queijo_gouda.jpeg',
     isAvailableNow: true
   },
@@ -1163,7 +1163,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 185.00,
     imageUrl: '/Queijo Reino.jpeg',
     isAvailableNow: true
@@ -1176,7 +1176,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 185.00,
     imageUrl: '/quiche.jpg',
     isAvailableNow: true
@@ -1202,7 +1202,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 185.00,
     imageUrl: '/Camarão.jpeg',
     isAvailableNow: true
@@ -1215,7 +1215,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 185.00,
     imageUrl: '/quiche.jpg',
     isAvailableNow: true
@@ -1228,7 +1228,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 190.00,
     imageUrl: '/quiche.jpg',
     isAvailableNow: true
@@ -1241,7 +1241,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 200.00,
     imageUrl: '/quiche.jpg',
     isAvailableNow: true
@@ -1254,7 +1254,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 85.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 185.00,
     imageUrl: '/quiche.jpg',
     isAvailableNow: true
@@ -1267,7 +1267,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 185.00,
     imageUrl: '/quiche.jpg',
     isAvailableNow: true
@@ -1280,7 +1280,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 185.00,
     imageUrl: '/quiche.jpg',
     isAvailableNow: true
@@ -1293,7 +1293,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 185.00,
     imageUrl: '/quiche.jpg',
     isAvailableNow: true
@@ -1306,7 +1306,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 185.00,
     imageUrl: '/quiche.jpg',
     isAvailableNow: true
@@ -1319,7 +1319,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 185.00,
     imageUrl: '/sertanejo.jpeg',
     isAvailableNow: true
@@ -1332,7 +1332,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 185.00,
     imageUrl: '/quiche.jpg',
     isAvailableNow: true
@@ -1358,7 +1358,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 185.00,
     imageUrl: '/quiche.jpg',
     isAvailableNow: true
@@ -1371,7 +1371,7 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 0,
     pricePequena: 70.00,
-    priceMedia: 97.00,
+    priceMedia: 98.00,
     priceGrande: 185.00,
     imageUrl: '/quiche.jpg',
     isAvailableNow: true
@@ -2144,7 +2144,7 @@ export const PRODUCTS: Product[] = [
     code: 'A01',
     title: 'Lombinho com queijo',
     description: 'Tamanho: 22x09 cm | Serve aprox. 16 fatias.',
-    priceNormal: 210.00,
+    priceNormal: 230.00,
     priceFesta: 0,
     imageUrl: '/torta_salgada_oficial.jpeg',
     isAvailableNow: false
@@ -2155,7 +2155,7 @@ export const PRODUCTS: Product[] = [
     code: 'A02',
     title: 'Costela com barbecue e queijo',
     description: 'Tamanho: 22x09 cm | Serve aprox. 16 fatias.',
-    priceNormal: 210.00,
+    priceNormal: 240.00,
     priceFesta: 0,
     imageUrl: '/torta_salgada_oficial.jpeg',
     isAvailableNow: false
@@ -2243,7 +2243,7 @@ export const PRODUCTS: Product[] = [
     code: 'A10',
     title: 'Frango cremoso com queijo',
     description: 'Tamanho: 22x09 cm | Serve aprox. 16 fatias.',
-    priceNormal: 195.00,
+    priceNormal: 200.00,
     priceFesta: 0,
     imageUrl: '/torta_salgada_frango.jpeg',
     isAvailableNow: false
@@ -2265,7 +2265,7 @@ export const PRODUCTS: Product[] = [
     code: 'A12',
     title: 'Peito de peru defumado com castanha caramelizada',
     description: 'Tamanho: 22x09 cm | Serve aprox. 16 fatias.',
-    priceNormal: 240.00,
+    priceNormal: 250.00,
     priceFesta: 0,
     imageUrl: '/torta_salgada_oficial.jpeg',
     isAvailableNow: false
@@ -2276,7 +2276,7 @@ export const PRODUCTS: Product[] = [
     code: 'A13',
     title: 'Portuguesa',
     description: 'Tamanho: 22x09 cm | Serve aprox. 16 fatias.',
-    priceNormal: 190.00,
+    priceNormal: 220.00,
     priceFesta: 0,
     imageUrl: '/torta_salgada_oficial.jpeg',
     isAvailableNow: false
@@ -2287,7 +2287,7 @@ export const PRODUCTS: Product[] = [
     code: 'A14',
     title: 'Cinco queijos',
     description: 'Tamanho: 22x09 cm | Serve aprox. 16 fatias.',
-    priceNormal: 210.00,
+    priceNormal: 230.00,
     priceFesta: 0,
     imageUrl: '/torta_salgada_oficial.jpeg',
     isAvailableNow: false
@@ -2320,7 +2320,7 @@ export const PRODUCTS: Product[] = [
     code: 'A17',
     title: 'Frango cremoso com queijo e geleia de pimenta gourmet',
     description: 'Tamanho: 22x09 cm | Serve aprox. 16 fatias.',
-    priceNormal: 220.00,
+    priceNormal: 230.00,
     priceFesta: 0,
     imageUrl: '/torta_salgada_oficial.jpeg',
     isAvailableNow: false
@@ -2333,7 +2333,7 @@ export const PRODUCTS: Product[] = [
     code: 'Z01',
     title: 'Tomatinho assado com gorgonzola, parmesão e manjericão',
     description: 'Base: camada de nossa massa de empada. Meio: creme de cream cheese com parmesão.',
-    priceNormal: 180.00,
+    priceNormal: 190.00,
     priceFesta: 0,
     imageUrl: '/cheesecake_salgado_oficial.jpeg',
     isAvailableNow: false
@@ -2344,7 +2344,7 @@ export const PRODUCTS: Product[] = [
     code: 'Z02',
     title: 'Camarão amanteigado com provolone ralado',
     description: 'Base: camada de nossa massa de empada. Meio: creme de cream cheese com parmesão.',
-    priceNormal: 210.00,
+    priceNormal: 220.00,
     priceFesta: 0,
     imageUrl: '/cheesecake_salgado_oficial.jpeg',
     isAvailableNow: false
@@ -2353,9 +2353,9 @@ export const PRODUCTS: Product[] = [
     id: 'ch03',
     category: 'cheesecake',
     code: 'Z03',
-    title: 'Peperoni agridoce com...',
+    title: 'Peperone agridoce',
     description: 'Base: camada de nossa massa de empada. Meio: creme de cream cheese com parmesão.',
-    priceNormal: 180.00,
+    priceNormal: 190.00,
     priceFesta: 0,
     imageUrl: '/cheesecake_salgado_oficial.jpeg',
     isAvailableNow: false
@@ -2777,7 +2777,7 @@ export const PRODUCTS: Product[] = [
     isAvailableNow: true
   },
 
-  // --- Mini Sanduíches de Barquetes Recheados ---
+  // --- Mini Sanduíches de Baquetes Recheados ---
   {
     id: 'barq-1',
     category: 'barquetes',
@@ -2785,7 +2785,7 @@ export const PRODUCTS: Product[] = [
     title: 'Carne de panela com cebola caramelizada, alface roxo e cream cheese',
     description: 'Mínimo 30 unidades / 2 sabores - 15 de cada.',
     priceNormal: 0,
-    priceFesta: 3.90,
+    priceFesta: 4.00,
     imageUrl: '/mini_barquetes_oficial.jpeg',
     isAvailableNow: true
   },
@@ -2807,7 +2807,7 @@ export const PRODUCTS: Product[] = [
     title: 'Pasta de azeitonas com nozes, mel, queijo fatiado, cream cheese e espinafre',
     description: 'Mínimo 30 unidades / 2 sabores - 15 de cada.',
     priceNormal: 0,
-    priceFesta: 3.90,
+    priceFesta: 4.00,
     imageUrl: '/mini_barquetes_oficial.jpeg',
     isAvailableNow: true
   },
@@ -2818,7 +2818,7 @@ export const PRODUCTS: Product[] = [
     title: 'Frango desfiado com geleia de pimenta, provolone, cream cheese e alface roxo',
     description: 'Mínimo 30 unidades / 2 sabores - 15 de cada.',
     priceNormal: 0,
-    priceFesta: 3.60,
+    priceFesta: 3.70,
     imageUrl: '/mini_barquetes_oficial.jpeg',
     isAvailableNow: true
   },
@@ -2829,7 +2829,7 @@ export const PRODUCTS: Product[] = [
     title: 'Fraldinha acebolada com queijo e cebola caramelizada',
     description: 'Mínimo 30 unidades / 2 sabores - 15 de cada.',
     priceNormal: 0,
-    priceFesta: 3.90,
+    priceFesta: 4.00,
     imageUrl: '/mini_barquetes_oficial.jpeg',
     isAvailableNow: true
   },

@@ -18,8 +18,8 @@ export const HeroSlider: React.FC<{ onOpenCalculator?: () => void }> = ({ onOpen
   const slides: Slide[] = [
     {
       id: 0,
-      title: "Lançamento: Mini Barquetes",
-      subtitle: "Deliciosas barquetes recheadas. Perfeitas para deixar o seu evento ainda mais especial!",
+      title: "Lançamento: Mini Baquetes",
+      subtitle: "Deliciosas baquetes recheadas. Perfeitas para deixar o seu evento ainda mais especial!",
       badge: "NOVIDADE",
       badgeBg: "bg-rose-500",
       image: "/mini_barquetes_oficial.jpeg",
