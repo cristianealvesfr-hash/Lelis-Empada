@@ -73,7 +73,11 @@ export const SideCart: React.FC<SideCartProps> = ({ items, onRemoveItem, onCheck
                     </button>
                   </div>
                   <div className="text-[10px] font-semibold text-brand-purpleLight mt-0.5">
-                    Tamanho {item.size === 'festa' ? 'Festa (Caixa c/ 30)' : item.size === 'festa-integral' ? 'Pão Integral (Caixa c/ 30)' : item.size === 'pequena' ? 'Pequeno' : item.size === 'media' ? 'Médio (23cm)' : item.size === 'grande' ? 'Grande (30cm)' : item.size === 'torta20cm' ? 'Torta (20cm)' : item.size === 'minibaby' ? 'Mini Baby (8x4)' : item.size === 'sufle20cm' ? 'Suflê (20cm)' : item.size === 'sufle30cm' ? 'Suflê (30cm)' : 'Normal'}
+                    {item.baseProduct.category === 'saladas' ? (
+                      `Peso ${item.size === 'pequena' ? '500g' : '1 kilo'}`
+                    ) : (
+                      `Tamanho ${item.size === 'festa' ? 'Festa (Caixa c/ 30)' : item.size === 'festa-integral' ? 'Pão Integral (Caixa c/ 30)' : item.size === 'pequena' ? 'Pequeno' : item.size === 'media' ? 'Médio (23cm)' : item.size === 'grande' ? 'Grande (30cm)' : item.size === 'torta20cm' ? 'Torta (20cm)' : item.size === 'minibaby' ? 'Mini Baby (8x4)' : item.size === 'sufle20cm' ? 'Suflê (20cm)' : item.size === 'sufle30cm' ? 'Suflê (30cm)' : 'Normal'}`
+                    )}
                   </div>
                   {item.observation && (
                     <p className="text-[10px] text-gray-500 mt-1 italic leading-tight truncate">

@@ -27,6 +27,7 @@ const VISUAL_CATEGORIES = [
   { id: 'taca-gourmet', label: 'Taças Gourmet', img: '/taca_gourmet_oficial.jpeg' },
   { id: 'terrine', label: 'Terrine Doce & Salgado', img: '/terrine_doce_e_salgado.jpeg' },
   { id: 'coxinha', label: 'Coxinha Especial', img: '/coxinha_festa.jpg' },
+  { id: 'saladas', label: 'Saladas', img: '/Salada.jpeg' },
 ];
 
 interface CategoryNavProps {

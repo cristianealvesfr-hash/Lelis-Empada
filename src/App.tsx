@@ -73,13 +73,17 @@ function App() {
       const isFreeQuantityFesta = ['simples', 'especiais', 'pasteis', 'dadinho', 'quibe', 'sanduiche', 'barquetes', 'coxinha'].includes(item.baseProduct.category);
       const isFesta = item.size === 'festa' || item.size === 'festa-integral';
       let sizeStr = item.size === 'festa-integral' ? 'Pão Integral' : item.size === 'festa' ? 'Festa' : 'Normal';
-      if (item.size === 'pequena') sizeStr = 'Pequeno';
-      if (item.size === 'media') sizeStr = 'Médio (23cm)';
-      if (item.size === 'grande') sizeStr = 'Grande (30cm)';
-      if (item.size === 'torta20cm') sizeStr = 'Torta 20cm';
-      if (item.size === 'minibaby') sizeStr = 'Mini Baby 8x4';
-      if (item.size === 'sufle20cm') sizeStr = 'Suflê (20cm)';
-      if (item.size === 'sufle30cm') sizeStr = 'Suflê (30cm)';
+      if (item.baseProduct.category === 'saladas') {
+        sizeStr = item.size === 'pequena' ? '500g' : '1 kilo';
+      } else {
+        if (item.size === 'pequena') sizeStr = 'Pequeno';
+        if (item.size === 'media') sizeStr = 'Médio (23cm)';
+        if (item.size === 'grande') sizeStr = 'Grande (30cm)';
+        if (item.size === 'torta20cm') sizeStr = 'Torta 20cm';
+        if (item.size === 'minibaby') sizeStr = 'Mini Baby 8x4';
+        if (item.size === 'sufle20cm') sizeStr = 'Suflê (20cm)';
+        if (item.size === 'sufle30cm') sizeStr = 'Suflê (30cm)';
+      }
       
       const categoryLabel = CATEGORIES.find(c => c.id === item.baseProduct.category)?.label || '';
       let productStr = `${categoryLabel} - ${item.baseProduct.title}`;
