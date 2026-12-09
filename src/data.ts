@@ -1,6 +1,6 @@
 export interface Product {
   id: string;
-  category: 'simples' | 'especiais' | 'paozinho' | 'pasteis' | 'hamburguer' | 'barca' | 'quiche' | 'torta-maca' | 'sanduiche' | 'quibe' | 'sufle' | 'camarao' | 'rocambole' | 'pao-saboroso' | 'torta-alta' | 'torta-baby' | 'dadinho' | 'bolo-caseiro' | 'torta-salgada' | 'cheesecake' | 'torta-vienense' | 'taca-gourmet' | 'tortinha-baby' | 'terrine' | 'barquetes' | 'coxinha' | string;
+  category: 'simples' | 'especiais' | 'paozinho' | 'pasteis' | 'hamburguer' | 'barca' | 'quiche' | 'torta-maca' | 'sanduiche' | 'quibe' | 'sufle' | 'camarao' | 'rocambole' | 'pao-saboroso' | 'torta-alta' | 'torta-baby' | 'dadinho' | 'bolo-caseiro' | 'torta-salgada' | 'cheesecake' | 'torta-vienense' | 'taca-gourmet' | 'tortinha-baby' | 'terrine' | 'barquetes' | 'coxinha' | 'saladas' | string;
   code: string;
   title: string;
   description?: string;
@@ -82,6 +82,7 @@ export const CATEGORIES = [
   { id: 'terrine', label: 'Terrine Doce & Salgado' },
   { id: 'barquetes', label: 'Mini Sanduíches de Baquetes Recheados' },
   { id: 'coxinha', label: 'Coxinha Especial' },
+  { id: 'saladas', label: 'Saladas' },
 ];
 
 export const PRODUCTS: Product[] = [
@@ -2871,6 +2872,46 @@ export const PRODUCTS: Product[] = [
     priceNormal: 0,
     priceFesta: 3.10,
     imageUrl: '/coxinha_festa.jpg',
+    isAvailableNow: true
+  },
+  // --- Saladas ---
+  {
+    id: 'sal-1',
+    category: 'saladas',
+    code: 'SAL1',
+    title: 'Salada Vinagrete: Camarão com kani',
+    description: 'Com sementes agridoce.',
+    priceNormal: 0,
+    priceFesta: 0,
+    pricePequena: 130.00,
+    priceGrande: 255.00,
+    imageUrl: '/Salada.jpeg',
+    isAvailableNow: true
+  },
+  {
+    id: 'sal-2',
+    category: 'saladas',
+    code: 'SAL2',
+    title: 'Salada Vinagrete: Lombinho canadense',
+    description: 'Com amêndoas picadas.',
+    priceNormal: 0,
+    priceFesta: 0,
+    pricePequena: 130.00,
+    priceGrande: 255.00,
+    imageUrl: '/Salada.jpeg',
+    isAvailableNow: true
+  },
+  {
+    id: 'sal-3',
+    category: 'saladas',
+    code: 'SAL3',
+    title: 'Salada Vinagrete: Rosbife',
+    description: 'Com cogumelo shimeji e parmesão ralado.',
+    priceNormal: 0,
+    priceFesta: 0,
+    pricePequena: 135.00,
+    priceGrande: 265.00,
+    imageUrl: '/Salada.jpeg',
     isAvailableNow: true
   }
 ];

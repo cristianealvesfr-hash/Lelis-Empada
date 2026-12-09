@@ -58,7 +58,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({ product, isOpen, onClo
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect */
     if (isOpen && product) {
-      if (product.category === 'quiche') {
+      if (product.category === 'quiche' || product.category === 'saladas') {
         setSize('pequena');
         setQuantity(1);
       } else if (product.category === 'torta-maca') {
@@ -319,6 +319,35 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({ product, isOpen, onClo
                     ))}
                   </select>
                 </div>
+              </div>
+            </div>
+          ) : product.category === 'saladas' ? (
+            <div className="mt-6">
+              <h3 className="font-semibold text-gray-800 mb-3">Escolha o peso</h3>
+              <div className="space-y-3">
+                {product.pricePequena && (
+                  <label className={`flex items-center justify-between p-4 rounded-xl border-2 transition-all ${size === 'pequena' ? 'border-brand-purple bg-brand-lilac/20' : 'border-gray-200 bg-white'}`}>
+                    <div className="flex items-center gap-3">
+                      <input type="radio" name="size" checked={size === 'pequena'} onChange={() => setSize('pequena')} className="text-brand-purple focus:ring-brand-purple h-4 w-4" />
+                      <div>
+                        <span className="font-medium text-gray-800 block">500g</span>
+                      </div>
+                    </div>
+                    <span className="font-bold text-brand-purple">R$ {product.pricePequena.toFixed(2).replace('.', ',')}</span>
+                  </label>
+                )}
+
+                {product.priceGrande && (
+                  <label className={`flex items-center justify-between p-4 rounded-xl border-2 transition-all ${size === 'grande' ? 'border-brand-purple bg-brand-lilac/20' : 'border-gray-200 bg-white'}`}>
+                    <div className="flex items-center gap-3">
+                      <input type="radio" name="size" checked={size === 'grande'} onChange={() => setSize('grande')} className="text-brand-purple focus:ring-brand-purple h-4 w-4" />
+                      <div>
+                        <span className="font-medium text-gray-800 block">1 kilo</span>
+                      </div>
+                    </div>
+                    <span className="font-bold text-brand-purple">R$ {product.priceGrande.toFixed(2).replace('.', ',')}</span>
+                  </label>
+                )}
               </div>
             </div>
           ) : product.category === 'quiche' ? (
