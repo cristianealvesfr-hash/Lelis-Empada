@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { CategoryNav } from './components/CategoryNav';
 import { HeroSlider } from './components/HeroSlider';
@@ -22,8 +22,20 @@ import { PRODUCTS, CATEGORIES } from './data';
 import type { Product } from './data';
 import { Home, Calculator, ShoppingBag, PhoneCall, Menu } from 'lucide-react';
 
+function getInitialCategory(): string {
+  if (typeof window === 'undefined') return CATEGORIES[0].id;
+  const params = new URLSearchParams(window.location.search);
+  const paramCat = params.get('categoria');
+  const hashCat = window.location.hash.replace('#', '');
+  const target = paramCat || hashCat;
+  if (target && CATEGORIES.some(c => c.id === target)) {
+    return target;
+  }
+  return CATEGORIES[0].id;
+}
+
 function App() {
-  const [activeCategory, setActiveCategory] = useState(CATEGORIES[0].id);
+  const [activeCategory, setActiveCategory] = useState(getInitialCategory);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -38,6 +50,9 @@ function App() {
   const handleScrollToCategory = (id: string) => {
     setCurrentView('home');
     setActiveCategory(id);
+    if (typeof window !== 'undefined') {
+      window.history.replaceState(null, '', `#${id}`);
+    }
     
     // We need a small delay to allow DOM to render if switching from history view
     setTimeout(() => {
@@ -54,6 +69,35 @@ function App() {
       }
     }, 100);
   };
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const paramCat = params.get('categoria');
+    const hashCat = window.location.hash.replace('#', '');
+    const target = paramCat || hashCat;
+    if (target && CATEGORIES.some(c => c.id === target)) {
+      setTimeout(() => {
+        const el = document.getElementById(target);
+        if (el) {
+          const headerOffset = 135;
+          const elementPosition = el.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({
+            top: elementPosition - headerOffset,
+            behavior: 'smooth'
+          });
+        }
+      }, 200);
+    }
+
+    const onHashChange = () => {
+      const newHash = window.location.hash.replace('#', '');
+      if (newHash && CATEGORIES.some(c => c.id === newHash)) {
+        handleScrollToCategory(newHash);
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   const handleAddToCart = (item: CartItem) => {
     setCart(prev => [...prev, item]);
