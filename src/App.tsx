@@ -20,14 +20,39 @@ import { Condicoes } from './components/Condicoes';
 import { MobileDrawer } from './components/MobileDrawer';
 import { PRODUCTS, CATEGORIES } from './data';
 import type { Product } from './data';
-import { Home, Calculator, ShoppingBag, PhoneCall, Menu } from 'lucide-react';
+import { NATAL_CATEGORIES, getNatalProductsForCategory, getAllNatalProducts } from './dataNatal';
+import { NatalHeroSlider } from './components/NatalHeroSlider';
+import { Home, Calculator, ShoppingBag, PhoneCall, Menu, Sparkles, Gift, Clock, CheckCircle2, ArrowRight } from 'lucide-react';
 
-function getInitialCategory(): string {
-  if (typeof window === 'undefined') return CATEGORIES[0].id;
+function isNatalUrl(): boolean {
+  if (typeof window === 'undefined') return false;
+  const path = window.location.pathname.toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  const hash = window.location.hash.replace('#', '').toLowerCase();
+  return (
+    path.startsWith('/natal') ||
+    params.get('cardapio') === 'natal' ||
+    hash === 'natal' ||
+    hash.startsWith('natal-')
+  );
+}
+
+function getInitialCategory(natalMode: boolean): string {
+  if (typeof window === 'undefined') {
+    return natalMode ? NATAL_CATEGORIES[0].id : CATEGORIES[0].id;
+  }
   const params = new URLSearchParams(window.location.search);
   const paramCat = params.get('categoria');
   const hashCat = window.location.hash.replace('#', '');
   const target = paramCat || hashCat;
+
+  if (natalMode) {
+    if (target && NATAL_CATEGORIES.some(c => c.id === target)) {
+      return target;
+    }
+    return NATAL_CATEGORIES[0].id;
+  }
+
   if (target && CATEGORIES.some(c => c.id === target)) {
     return target;
   }
@@ -35,7 +60,8 @@ function getInitialCategory(): string {
 }
 
 function App() {
-  const [activeCategory, setActiveCategory] = useState(getInitialCategory);
+  const [isNatal, setIsNatal] = useState(isNatalUrl);
+  const [activeCategory, setActiveCategory] = useState(() => getInitialCategory(isNatalUrl()));
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -47,11 +73,25 @@ function App() {
 
   // Intersection Observer removed - categories are now filtered instead of scrolled
 
+  const handleToggleNatal = () => {
+    const nextNatal = !isNatal;
+    setIsNatal(nextNatal);
+    setCurrentView('home');
+    setSearchValue('');
+    const defaultCat = nextNatal ? NATAL_CATEGORIES[0].id : CATEGORIES[0].id;
+    setActiveCategory(defaultCat);
+    if (typeof window !== 'undefined') {
+      const nextUrl = nextNatal ? '/natal' : '/';
+      window.history.pushState({ natal: nextNatal }, '', nextUrl);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleScrollToCategory = (id: string) => {
     setCurrentView('home');
     setActiveCategory(id);
     if (typeof window !== 'undefined') {
-      window.history.replaceState(null, '', `#${id}`);
+      window.history.replaceState(null, '', `${isNatal ? '/natal' : '/'}#${id}`);
     }
     
     // We need a small delay to allow DOM to render if switching from history view
@@ -75,7 +115,8 @@ function App() {
     const paramCat = params.get('categoria');
     const hashCat = window.location.hash.replace('#', '');
     const target = paramCat || hashCat;
-    if (target && CATEGORIES.some(c => c.id === target)) {
+    const validList = isNatal ? NATAL_CATEGORIES : CATEGORIES;
+    if (target && validList.some(c => c.id === target)) {
       setTimeout(() => {
         const el = document.getElementById(target);
         if (el) {
@@ -91,13 +132,35 @@ function App() {
 
     const onHashChange = () => {
       const newHash = window.location.hash.replace('#', '');
+      if (newHash === 'natal') {
+        setIsNatal(true);
+        setActiveCategory(NATAL_CATEGORIES[0].id);
+        return;
+      }
+      if (newHash && NATAL_CATEGORIES.some(c => c.id === newHash)) {
+        setIsNatal(true);
+        handleScrollToCategory(newHash);
+        return;
+      }
       if (newHash && CATEGORIES.some(c => c.id === newHash)) {
+        setIsNatal(false);
         handleScrollToCategory(newHash);
       }
     };
+
+    const onPopState = () => {
+      const natalNow = isNatalUrl();
+      setIsNatal(natalNow);
+      setActiveCategory(getInitialCategory(natalNow));
+    };
+
     window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
+    window.addEventListener('popstate', onPopState);
+    return () => {
+      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('popstate', onPopState);
+    };
+  }, [isNatal]);
 
   const handleAddToCart = (item: CartItem) => {
     setCart(prev => [...prev, item]);
@@ -111,7 +174,9 @@ function App() {
     const phone = '5571987265754'; // Número real da Lelis
     const total = cart.reduce((acc, item) => acc + item.totalPrice, 0);
     
-    let text = `Olá Lelis Empada Gourmet! Gostaria de fazer uma encomenda:\n\n`;
+    let text = isNatal
+      ? `🎄 *ENCOMENDA DE NATAL 2026* 🎄\nOlá Lelis Empada Gourmet! Gostaria de fazer uma encomenda especial de Natal:\n\n`
+      : `Olá Lelis Empada Gourmet! Gostaria de fazer uma encomenda:\n\n`;
     
     cart.forEach(item => {
       const isFreeQuantityFesta = ['simples', 'especiais', 'pasteis', 'dadinho', 'quibe', 'sanduiche', 'barquetes', 'coxinha'].includes(item.baseProduct.category);
@@ -173,7 +238,9 @@ function App() {
     return (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   };
 
-  const filteredProducts = PRODUCTS.filter(p => {
+  const activeCatalogProducts = isNatal ? getAllNatalProducts() : PRODUCTS;
+
+  const filteredProducts = activeCatalogProducts.filter(p => {
     const searchLower = normalizeString(searchValue).trim();
     if (!searchLower) return true;
     return (
@@ -186,14 +253,93 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-50/50 pb-20 lg:pb-0 relative text-gray-800 antialiased selection:bg-brand-purple selection:text-white">
       {/* Top sticky header */}
-      <Header onSearchChange={setSearchValue} searchValue={searchValue} />
+      <Header
+        onSearchChange={setSearchValue}
+        searchValue={searchValue}
+        isNatal={isNatal}
+        onToggleNatal={handleToggleNatal}
+      />
       
       {/* Promotional Slideshow */}
-      {!searchValue && <HeroSlider onOpenCalculator={() => setIsCalcOpen(true)} />}
+      {!searchValue && (
+        isNatal ? (
+          <NatalHeroSlider onSelectCategory={handleScrollToCategory} />
+        ) : (
+          <HeroSlider onOpenCalculator={() => setIsCalcOpen(true)} />
+        )
+      )}
+
+      {/* Banner de Destaque Natalino (quando estiver no cardápio normal) */}
+      {currentView === 'home' && !searchValue && !isNatal && (
+        <div className="bg-gradient-to-r from-[#143D2B] via-[#7F1D1D] to-[#143D2B] text-white border-b border-amber-400/30">
+          <div className="container mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="flex items-center gap-3 text-center sm:text-left">
+              <div className="w-9 h-9 rounded-full bg-amber-400/20 border border-amber-300/40 flex items-center justify-center flex-shrink-0">
+                <Sparkles size={18} className="text-amber-300" />
+              </div>
+              <div>
+                <p className="text-xs sm:text-sm font-extrabold text-amber-100 tracking-wide">
+                  Especial Natal Lelis 2026 — Monte sua Ceia sem trabalho!
+                </p>
+                <p className="text-[11px] text-amber-200/80">
+                  Saladas Vinagrete, Terrines Festivos, Taças Gourmet, Tortas e Empadas Nobres.
+                </p>
+              </div>
+            </div>
+            <button
+              onClick={handleToggleNatal}
+              className="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-xs px-4 py-2 rounded-full shadow-md transition-all flex-shrink-0"
+            >
+              Ver Cardápio de Natal
+              <ArrowRight size={14} />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Faixa informativa criativa exclusiva do modo Natal */}
+      {currentView === 'home' && !searchValue && isNatal && (
+        <div className="bg-[#FAF7F2] border-b border-amber-200/60">
+          <div className="container mx-auto px-4 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <div className="bg-white border border-emerald-900/10 rounded-xl p-3 flex items-center gap-3 shadow-xs">
+              <div className="w-8 h-8 rounded-lg bg-[#143D2B]/10 text-[#143D2B] flex items-center justify-center flex-shrink-0">
+                <Clock size={16} />
+              </div>
+              <div>
+                <div className="font-bold text-[#143D2B]">Vagas Limitadas</div>
+                <div className="text-[11px] text-gray-500">Garanta sua ceia com reserva antecipada</div>
+              </div>
+            </div>
+            <div className="bg-white border border-rose-900/10 rounded-xl p-3 flex items-center gap-3 shadow-xs">
+              <div className="w-8 h-8 rounded-lg bg-[#7F1D1D]/10 text-[#7F1D1D] flex items-center justify-center flex-shrink-0">
+                <CheckCircle2 size={16} />
+              </div>
+              <div>
+                <div className="font-bold text-[#7F1D1D]">Pronto para Servir</div>
+                <div className="text-[11px] text-gray-500">Mesa posta sofisticada sem cozinhar</div>
+              </div>
+            </div>
+            <div className="bg-white border border-amber-500/20 rounded-xl p-3 flex items-center gap-3 shadow-xs">
+              <div className="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-700 flex items-center justify-center flex-shrink-0">
+                <Gift size={16} />
+              </div>
+              <div>
+                <div className="font-bold text-amber-800">Presenteável</div>
+                <div className="text-[11px] text-gray-500">Opções incríveis para presentear</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
       
       {/* Horizontal categories anchor menu */}
       {currentView === 'home' && !searchValue && (
-        <CategoryNav activeCategory={activeCategory} onSelectCategory={handleScrollToCategory} />
+        <CategoryNav
+          activeCategory={activeCategory}
+          onSelectCategory={handleScrollToCategory}
+          categories={isNatal ? NATAL_CATEGORIES : undefined}
+          isNatal={isNatal}
+        />
       )}
       
       {/* Main content grid */}
@@ -203,23 +349,51 @@ function App() {
           
           {/* Menu / Catalog column */}
           <div className="lg:col-span-8 space-y-2">
-            {CATEGORIES.map(category => {
-              // If not searching, only show the active category
-              if (!searchValue && category.id !== activeCategory) return null;
+            {isNatal ? (
+              NATAL_CATEGORIES.map(category => {
+                if (!searchValue && category.id !== activeCategory) return null;
 
-              const categoryProducts = filteredProducts.filter(p => p.category === category.id);
-              if (categoryProducts.length === 0) return null;
-              
-              return (
-                <ProductSection 
-                  key={category.id}
-                  id={category.id}
-                  title={category.label}
-                  products={categoryProducts}
-                  onProductClick={(product) => setSelectedProduct(product)}
-                />
-              );
-            })}
+                const allCatProducts = getNatalProductsForCategory(category);
+                const searchLower = normalizeString(searchValue).trim();
+                const categoryProducts = searchLower
+                  ? allCatProducts.filter(p =>
+                      normalizeString(p.title).includes(searchLower) ||
+                      normalizeString(p.code).includes(searchLower) ||
+                      normalizeString(p.description).includes(searchLower)
+                    )
+                  : allCatProducts;
+
+                if (categoryProducts.length === 0) return null;
+
+                return (
+                  <ProductSection
+                    key={category.id}
+                    id={category.id}
+                    title={category.label}
+                    products={categoryProducts}
+                    onProductClick={(product) => setSelectedProduct(product)}
+                  />
+                );
+              })
+            ) : (
+              CATEGORIES.map(category => {
+                // If not searching, only show the active category
+                if (!searchValue && category.id !== activeCategory) return null;
+
+                const categoryProducts = filteredProducts.filter(p => p.category === category.id);
+                if (categoryProducts.length === 0) return null;
+                
+                return (
+                  <ProductSection 
+                    key={category.id}
+                    id={category.id}
+                    title={category.label}
+                    products={categoryProducts}
+                    onProductClick={(product) => setSelectedProduct(product)}
+                  />
+                );
+              })
+            )}
             
             {filteredProducts.length === 0 && (
               <div className="text-center py-16 bg-white rounded-2xl border border-gray-150 shadow-sm max-w-md mx-auto">

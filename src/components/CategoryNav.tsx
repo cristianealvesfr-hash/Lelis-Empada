@@ -30,12 +30,26 @@ const VISUAL_CATEGORIES = [
   { id: 'saladas', label: 'Saladas', img: '/Salada.jpeg' },
 ];
 
+interface VisualCategoryItem {
+  id: string;
+  label: string;
+  img: string;
+}
+
 interface CategoryNavProps {
   activeCategory: string;
   onSelectCategory: (id: string) => void;
+  categories?: VisualCategoryItem[];
+  isNatal?: boolean;
 }
 
-export const CategoryNav: React.FC<CategoryNavProps> = ({ activeCategory, onSelectCategory }) => {
+export const CategoryNav: React.FC<CategoryNavProps> = ({
+  activeCategory,
+  onSelectCategory,
+  categories,
+  isNatal = false,
+}) => {
+  const displayCategories = categories || VISUAL_CATEGORIES;
   const scrollRef = useRef<HTMLUListElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
@@ -122,7 +136,7 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({ activeCategory, onSele
             isDragging ? 'cursor-grabbing' : 'cursor-grab'
           }`}
         >
-          {VISUAL_CATEGORIES.map(cat => {
+          {displayCategories.map(cat => {
             const isActive = activeCategory === cat.id;
             return (
               <li 
@@ -133,8 +147,12 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({ activeCategory, onSele
                 <div 
                   className={`w-[64px] h-[64px] sm:w-[72px] sm:h-[72px] rounded-full overflow-hidden shadow-sm border-2 transition-all duration-300 pointer-events-none ${
                     isActive 
-                      ? 'border-brand-purple scale-105 shadow-md ring-4 ring-brand-lilac/30' 
-                      : 'border-gray-100 group-hover:border-brand-purple/40'
+                      ? (isNatal
+                          ? 'border-amber-500 scale-105 shadow-md ring-4 ring-emerald-700/25'
+                          : 'border-brand-purple scale-105 shadow-md ring-4 ring-brand-lilac/30')
+                      : (isNatal
+                          ? 'border-emerald-100 group-hover:border-amber-400'
+                          : 'border-gray-100 group-hover:border-brand-purple/40')
                   }`}
                 >
                   <img 
@@ -146,7 +164,9 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({ activeCategory, onSele
                 </div>
                 <span 
                   className={`text-[10px] sm:text-xs font-semibold tracking-tight transition-colors duration-200 text-center max-w-[80px] leading-tight pointer-events-none ${
-                    isActive ? 'text-brand-purple font-bold' : 'text-gray-600 group-hover:text-brand-purple'
+                    isActive
+                      ? (isNatal ? 'text-[#143D2B] font-bold' : 'text-brand-purple font-bold')
+                      : (isNatal ? 'text-gray-600 group-hover:text-[#143D2B]' : 'text-gray-600 group-hover:text-brand-purple')
                   }`}
                 >
                   {cat.label}
