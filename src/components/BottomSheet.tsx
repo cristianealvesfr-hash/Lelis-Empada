@@ -58,8 +58,11 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({ product, isOpen, onClo
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect */
     if (isOpen && product) {
-      if (product.category === 'quiche' || product.category === 'saladas') {
+      if (product.category === 'saladas') {
         setSize('pequena');
+        setQuantity(1);
+      } else if (product.category === 'quiche') {
+        setSize(product.pricePequena ? 'pequena' : 'media');
         setQuantity(1);
       } else if (product.category === 'torta-maca') {
         setSize('torta20cm');

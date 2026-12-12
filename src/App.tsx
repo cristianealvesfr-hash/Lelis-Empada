@@ -279,10 +279,10 @@ function App() {
               </div>
               <div>
                 <p className="text-xs sm:text-sm font-extrabold text-amber-100 tracking-wide">
-                  Especial Natal Lelis 2026 — Monte sua Ceia sem trabalho!
+                  🎄 Confira nosso Cardápio de Natal
                 </p>
                 <p className="text-[11px] text-amber-200/80">
-                  Saladas Vinagrete, Terrines Festivos, Taças Gourmet, Tortas e Empadas Nobres.
+                  Empadas de Natal, Quiches, Tortas Salgadas, Saladas Vinagrete, Rocamboles e mais!
                 </p>
               </div>
             </div>

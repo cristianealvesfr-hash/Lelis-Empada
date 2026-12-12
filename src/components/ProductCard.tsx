@@ -38,7 +38,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onClick }) =>
                   ? `R$ ${product.priceFesta.toFixed(2).replace('.', ',')}`
                   : product.pricePequena 
                     ? `A partir de R$ ${product.pricePequena.toFixed(2).replace('.', ',')}` 
-                    : product.priceMiniBaby 
+                    : product.priceMedia
+                      ? `A partir de R$ ${product.priceMedia.toFixed(2).replace('.', ',')}`
+                      : product.priceMiniBaby 
                       ? `A partir de R$ ${product.priceMiniBaby.toFixed(2).replace('.', ',')}` 
                       : product.priceSufle20cm
                         ? `A partir de R$ ${product.priceSufle20cm.toFixed(2).replace('.', ',')}`

@@ -22,6 +22,16 @@ export const ProductSection: React.FC<ProductSectionProps> = ({ id, title, produ
               ⚠️ Mínimo 30 unidades, 15 de cada sabor
             </span>
           )}
+          {(id === 'natal-empadas-simples' || id === 'natal-empadas-especiais') && (
+            <span className="text-[10px] sm:text-xs text-[#7F1D1D] font-bold mt-1 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200/70 self-start">
+              🎄 Mínimo 40 unidades (2 sabores) • Acima de 50 un. (2 sabores) • Acima de 100 un. (3 sabores)
+            </span>
+          )}
+          {id === 'natal-quibe' && (
+            <span className="text-[10px] sm:text-xs text-[#7F1D1D] font-bold mt-1 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200/70 self-start">
+              🎄 Mínimo 30 unidades
+            </span>
+          )}
           {id === 'hamburguer' && (
             <div className="flex flex-col gap-1.5 mt-1 bg-amber-50/80 border border-amber-100 p-2.5 rounded-xl max-w-xl self-start">
               <span className="text-[10px] sm:text-[11px] text-amber-900 font-extrabold leading-normal">

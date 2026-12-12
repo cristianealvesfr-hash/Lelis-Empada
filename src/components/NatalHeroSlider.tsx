@@ -29,8 +29,8 @@ export const NatalHeroSlider: React.FC<{ onSelectCategory: (id: string) => void 
       badgeStyle: 'bg-amber-500 text-emerald-950',
       image: '/natal_hero.jpg',
       fallbackImage: '/torta_vienense_oficial.jpeg',
-      actionText: 'Ver Destaques da Ceia',
-      targetCategory: 'natal-terrines',
+      actionText: 'Ver Empadas de Natal',
+      targetCategory: 'natal-empadas-especiais',
       icon: <Sparkles size={14} />,
     },
     {
@@ -48,15 +48,15 @@ export const NatalHeroSlider: React.FC<{ onSelectCategory: (id: string) => void 
     },
     {
       id: 2,
-      title: 'Barcas, Taças & Tortas Festivas',
+      title: 'Tortas Salgadas, Quiches & Rocamboles',
       subtitle:
-        'Monte sua mesa com Barca Gourmet de 28 empadas, Taças salgadas, Torta Vienense e nossa clássica Torta de Maçã.',
+        'Monte sua mesa com Torta Salgada 22cm, Quiches especiais, Cheesecake Salgado, Pão Saboroso e Pãozinho Delícia.',
       badge: 'ENCOMENDAS LIMITADAS',
       badgeStyle: 'bg-emerald-600 text-white',
-      image: '/barca.jpg',
+      image: '/torta_salgada_oficial.jpeg',
       fallbackImage: '/empadas_real.jpg',
-      actionText: 'Explorar Opções',
-      targetCategory: 'natal-barca',
+      actionText: 'Ver Tortas & Quiches',
+      targetCategory: 'natal-torta-salgada',
       icon: <Gift size={14} />,
     },
   ];
